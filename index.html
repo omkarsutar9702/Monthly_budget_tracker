@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monthly Budget Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="page-header">
+            <h1>Monthly Budget Overview</h1>
+            <div>
+                <button id="theme-toggle" class="btn-sm theme-toggle" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+            </div>
+        </header>
+
+        <section class="summary">
+            <h2>Budget Summary</h2>
+            <div class="summary-cards">
+                <div class="card">
+                    <h3>Total Income</h3>
+                    <p class="amount income"><span id="total-income">0.00</span></p>
+                </div>
+
+                <div class="card">
+                    <h3>Total Expenses</h3>
+                    <p class="amount expenses"><span id="total-expenses">0.00</span></p>
+                </div>
+
+                <div class="card">
+                    <h3>Balance</h3>
+                    <p class="amount balance"><span id="balance">0.00</span></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="form-container">
+            <h2>Add Transaction</h2>
+            <form id="transaction-form" class="grid-form">
+            <!-- native select (hidden) for Type - keeps form compatibility -->
+                <select id="type" required class="native-select-hidden" aria-hidden="true">
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                </select>
+
+                <!-- custom dropdown for Type -->
+                <div class="dropdown" data-linked-select="type" id="type-dropdown">
+                    <div class="selected" tabindex="0" aria-haspopup="listbox" aria-expanded="false">Income <span class="arrow">▾</span></div>
+                    <div class="options" role="listbox" aria-label="Select type"></div>
+                </div>
+
+                <!-- native select (hidden) for Category - keeps form compatibility -->
+                <select id="category" required class="native-select-hidden" aria-hidden="true">
+                    <option value="">Select category</option>
+                    <option value="Salary">Salary</option>
+                    <option value="YTM Savings">YTM Savings</option>
+                </select>
+
+                <!-- custom dropdown for Category -->
+                <div class="dropdown" data-linked-select="category" id="category-dropdown">
+                    <div class="selected" tabindex="0" aria-haspopup="listbox" aria-expanded="false">Select category <span class="arrow">▾</span></div>
+                    <div class="options" role="listbox" aria-label="Select category"></div>
+                </div>
+
+                <input type="number" id="amount" placeholder="Amount" required>
+                <input type="text" id="description" placeholder="Description" required>
+
+                <button type="submit" class="full-width btn btn-primary add-btn" aria-label="Add transaction">➕ Add Transaction</button>
+            </form>
+        </section>
+
+        <section class="history-cta">
+            <h2>Transaction History</h2>
+            <p>View and manage all your past transactions on a dedicated page.</p>
+            <div class="cta">
+                <a href="transaction_history.html" class="btn btn-primary big-cta">📜 View Transaction History</a>
+            </div>
+        </section>
+    </div>
+    <!-- You will need a script.js file for functionality -->
+    <script src="app.js"></script>
+</body>
+</html>

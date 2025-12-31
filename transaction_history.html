@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction History — Budget Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="page-header">
+            <h1>Transaction History</h1>
+            <div>
+                <a href="index.html" class="back-btn">← Back to Dashboard</a>
+                <a href="#" id="export-csv" class="back-btn" role="button" title="Export transactions to CSV">⬇ Export CSV</a>
+                <button id="reset-all" class="btn-sm delete-btn" aria-label="Reset all transactions" title="Reset all transactions">🗑️ Reset All</button>
+                <button id="theme-toggle" class="btn-sm theme-toggle" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+            </div> 
+        </div>
+
+        <p>Here you'll find a chronological list of all transactions you added. Use the Delete button to remove a transaction.</p>
+
+        <section class="history-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Amount</th>
+                        <th>Type</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="transaction-history">
+                    <!-- Transactions will be inserted here by JavaScript -->
+                </tbody>
+            </table>
+        </section>
+
+        <div style="margin-top:18px; opacity:0.85; font-size:0.95rem;">
+            Tip: Add transactions from the dashboard and return here to view or manage them.
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
